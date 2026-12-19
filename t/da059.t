@@ -34,6 +34,11 @@ write_csv($csv_dir, 'djamb_city', 'entry!population', 'London!9000', 'Paris!2000
 
 # ---------------------------------------------------------------- host:path
 subtest 'host:path shorthand' => sub {
+	# The shorthand is not recognised on Windows, where a drive letter or UNC
+	# path would be misread, and a directory name may not contain a colon there
+	plan(skip_all => 'host:path shorthand is not supported on Windows')
+		if $^O eq 'MSWin32' || $^O eq 'cygwin';
+
 	my @forms = ("localhost:$csv_dir", "127.0.0.1:$csv_dir");
 	if (defined(my $user = getpwuid($<))) {
 		push @forms, "$user\@localhost:$csv_dir";
@@ -168,7 +173,6 @@ subtest 'AmberDB' => sub {
 	is($aj->fetchrow_hashref('alice')->{field2}, 'London', 'default field names survive the join');
 
 	# collision_prefix against an AmberDB column
-	my $other = Database::djamb_city->new(directory => $csv_dir);
 	my $cp = Database::Join->new(databases => [$people, $extra, $people],
 		join_column => 'entry', collision_prefix => { 2 => 'again' });
 	ok(scalar(grep { /^again\./ } @{ $cp->columns }), 'collision_prefix applies to AmberDB columns');

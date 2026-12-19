@@ -49,6 +49,10 @@ Readonly::Scalar my $MAX_PUSHDOWN_KEYS => 999;
 # Database::Abstraction's spelling of SQL IN.  It croaks on 'IN'.
 Readonly::Scalar my $DA_IN_OP => '-in';
 
+# Spellings of the set operators, used by _respell_list_ops.
+Readonly::Hash my %LIST_OP_TO_DA  => ('IN' => '-in', 'NOT IN' => '-not_in');
+Readonly::Hash my %LIST_OP_TO_SQL => ('-in' => 'IN', '-not_in' => 'NOT IN');
+
 # Sentinel for outer-join keys absent from the primary: a single pre-allocated
 # [{}] shared across all keys and queries.  The inner loop copies the {} into
 # %merged immediately, so the shared hashref is never mutated.
@@ -550,7 +554,11 @@ key-range selector that does not affect join semantics.
 =item LIKE and NOT LIKE work on the SQLite path; other pattern operators do not yet
 
 C<LIKE> and C<NOT LIKE> are supported on the SQLite backend only.
-C<IN> and C<NOT IN> work on both backends.  C<LIKE>/C<NOT LIKE> take a scalar pattern; C<IN>/C<NOT IN> take an
+C<IN> and C<NOT IN> are accepted on both backends, but on the array backend
+Database::Abstraction can only apply them to a table it queries through DBI
+(for example SQLite or MariaDB).  A table it has read into memory, such as
+a CSV, TSV, JSON or AmberDB file, supports only exact matches there; use
+C<< backend => 'sqlite' >> for operator criteria on such tables.  C<LIKE>/C<NOT LIKE> take a scalar pattern; C<IN>/C<NOT IN> take an
 arrayref of values.  All are injection-safe because values are passed as bind
 parameters, never interpolated.
 
@@ -3446,12 +3454,11 @@ sub _partition_criteria :Protected {
 # Exit:    The same arrayref, with each affected operator hashref replaced by
 #          a new one.
 # Effects: The caller's own hashrefs are never modified.
-# Notes:   Matching is case-insensitive for the SQL spelling.
+# Notes:   Only the spelling given to Database::Abstraction (-in/-not_in) is
+#          matched case-insensitively: 'in' is accepted there, but is not
+#          rewritten to 'IN' for the SQLite path, which needs exact case.
 sub _respell_list_ops {
 	my ($per_db, $for_da) = @_;
-
-	my %to_da  = (IN => '-in', 'NOT IN' => '-not_in');
-	my %to_sql = ('-in' => 'IN', '-not_in' => 'NOT IN');
 
 	for my $crit (@{$per_db}) {
 		for my $col (keys %{$crit}) {
@@ -3460,7 +3467,7 @@ sub _respell_list_ops {
 			my %new;
 			my $changed;
 			for my $op (keys %{$val}) {
-				my $new_op = $for_da ? $to_da{ uc $op } : $to_sql{ lc $op };
+				my $new_op = $for_da ? $LIST_OP_TO_DA{ uc $op } : $LIST_OP_TO_SQL{ lc $op };
 				$changed = 1 if defined $new_op && $new_op ne $op;
 				$new{ $new_op // $op } = $val->{$op};
 			}

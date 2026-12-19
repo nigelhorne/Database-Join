@@ -9,8 +9,9 @@ Revision history for Database::Join
 	[ Bug fixes ]
 	- IN and NOT IN criteria croaked "Unknown operator 'IN'" on the array
 	  backend, because Database::Abstraction spells them -in and -not_in.
-	  Both spellings now work on both backends; each is translated to what
-	  the backend expects.  The caller's criteria are not modified.
+	  Both spellings are now accepted on both backends and translated to what
+	  the backend expects.  (On the array backend a table read into memory,
+	  such as a CSV file, still supports only exact matches.)  The caller's criteria are not modified.
 
 0.011.4	Thu Nov 19 08:54:10 PM EST 2026
 	[ Bug fixes ]
