@@ -30,6 +30,7 @@ Readonly::Hash my %SAFE_SQL_OPS => map { $_ => 1 } ('>', '<', '>=', '<=', '!=', 
 
 # List-membership operators whose criterion value is an arrayref.
 # Each element is bound as a separate ?, so injection is impossible.
+# (query-time IN/-in spellings are translated by _respell_list_ops)
 # IN  with an empty list → WHERE 1=0 (no rows match, correct SQL semantics).
 # NOT IN with an empty list → no WHERE term (all rows match, correct semantics).
 Readonly::Hash my %SAFE_LIST_OPS => map { $_ => 1 } ('IN', 'NOT IN');
@@ -72,7 +73,7 @@ Readonly::Hash my %MANDATORY_OP_SQL => (
 	contains => 'LIKE',
 );
 
-use version; our $VERSION = version->declare('0.011.4');
+use version; our $VERSION = version->declare('0.012.0');
 
 # Package-level cache for threads availability.  undef = not yet checked;
 # 1 = available; 0 = not available.  Checked lazily on the first parallel
@@ -125,7 +126,7 @@ Database::Join - Read-only combined view across two or more Database::Abstractio
 
 =head1 VERSION
 
-Version 0.011.4
+Version 0.012.0
 
 =head1 SYNOPSIS
 
@@ -548,8 +549,8 @@ key-range selector that does not affect join semantics.
 
 =item LIKE and NOT LIKE work on the SQLite path; other pattern operators do not yet
 
-C<LIKE>, C<NOT LIKE>, C<IN>, and C<NOT IN> are fully supported on the SQLite
-backend.  C<LIKE>/C<NOT LIKE> take a scalar pattern; C<IN>/C<NOT IN> take an
+C<LIKE> and C<NOT LIKE> are supported on the SQLite backend only.
+C<IN> and C<NOT IN> work on both backends.  C<LIKE>/C<NOT LIKE> take a scalar pattern; C<IN>/C<NOT IN> take an
 arrayref of values.  All are injection-safe because values are passed as bind
 parameters, never interpolated.
 
@@ -561,6 +562,12 @@ parameters, never interpolated.
 
     # NOT IN
     my $rows = $join->selectall_arrayref(tier => { 'NOT IN' => ['bronze'] });
+
+Both backends accept either spelling: C<IN>/C<NOT IN> (SQL) or
+C<-in>/C<-not_in> (Database::Abstraction).  Each is translated to what the
+backend underneath expects, so the same query works whichever backend is
+chosen.  Only the criteria passed to a query are translated, not those given
+to C<filters>, which go to the component database as written.
 
 C<IN> with an empty arrayref matches no rows (SQL semantics: C<IN ()> is
 always false).  C<NOT IN> with an empty arrayref matches all rows (no
@@ -3430,6 +3437,39 @@ sub _partition_criteria :Protected {
 	return \@per_db;
 }
 
+# _respell_list_ops( \@per_db, $for_da ) -> \@per_db
+# Purpose: Let callers use either spelling of the set operators.  SQL spells
+#          them IN / NOT IN (the SQLite backend); Database::Abstraction spells
+#          them -in / -not_in and croaks "Unknown operator 'IN'" otherwise.
+# Entry:   \@per_db is the partitioned criteria; $for_da is true to produce
+#          the Database::Abstraction spelling, false for the SQL spelling.
+# Exit:    The same arrayref, with each affected operator hashref replaced by
+#          a new one.
+# Effects: The caller's own hashrefs are never modified.
+# Notes:   Matching is case-insensitive for the SQL spelling.
+sub _respell_list_ops {
+	my ($per_db, $for_da) = @_;
+
+	my %to_da  = (IN => '-in', 'NOT IN' => '-not_in');
+	my %to_sql = ('-in' => 'IN', '-not_in' => 'NOT IN');
+
+	for my $crit (@{$per_db}) {
+		for my $col (keys %{$crit}) {
+			my $val = $crit->{$col};
+			next unless ref($val) eq 'HASH';
+			my %new;
+			my $changed;
+			for my $op (keys %{$val}) {
+				my $new_op = $for_da ? $to_da{ uc $op } : $to_sql{ lc $op };
+				$changed = 1 if defined $new_op && $new_op ne $op;
+				$new{ $new_op // $op } = $val->{$op};
+			}
+			$crit->{$col} = \%new if $changed;
+		}
+	}
+	return $per_db;
+}
+
 # _select_rows( $db, \%criteria, \%pushdown_or_undef ) -> \@rows
 # Purpose: Fetch a component database's rows, asking for only the primary's
 #          keys when key pushdown applies, and falling back to the plain
@@ -3634,7 +3674,7 @@ sub _joined_query_array :Protected {
 	my $join_type = $self->{_join_type};
 	my $n         = scalar @{ $self->{_dbs} };
 
-	my $per_db = $self->_partition_criteria($params);
+	my $per_db = _respell_list_ops($self->_partition_criteria($params), 1);
 
 	# Overlay any per-database base filters onto the partitioned criteria.
 	# A filtered database always has effective criteria, so $had_criteria will
@@ -4423,7 +4463,7 @@ sub _sqlite_criteria :Protected {
 	my $join_col = $self->{_join_col};
 	my $n        = scalar @{ $self->{_dbs} };
 
-	my $per_db_query = $self->_partition_criteria($params);
+	my $per_db_query = _respell_list_ops($self->_partition_criteria($params), 0);
 
 	# Inject mandatory_filters into per_db_query BEFORE building per_db_full.
 	# Injecting here ensures they are present in:

@@ -1,5 +1,12 @@
 Revision history for Database::Join
 
+0.012.0	2026-12-19
+	[ Bug fixes ]
+	- IN and NOT IN criteria croaked "Unknown operator 'IN'" on the array
+	  backend, because Database::Abstraction spells them -in and -not_in.
+	  Both spellings now work on both backends; each is translated to what
+	  the backend expects.  The caller's criteria are not modified.
+
 0.011.4	Thu Nov 19 08:54:10 PM EST 2026
 	[ Bug fixes ]
 	- Joining a join (for example merging an already merged table with a third
