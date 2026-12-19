@@ -4,543 +4,565 @@
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536690.47807,
+         "finish" : 1797687195.98949,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1797536666.79702,
-         "version" : "0.011.4"
+         "start" : 1797687154.62732,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536666.88503,
+         "finish" : 1797687154.77129,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "-e",
-         "start" : 1797536666.88491,
-         "version" : "0.011.4"
+         "start" : 1797687154.77117,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536667.13224,
+         "finish" : 1797687155.17089,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/00-load.t",
-         "start" : 1797536667.13089,
-         "version" : "0.011.4"
+         "start" : 1797687155.16941,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536667.62898,
+         "finish" : 1797687155.99746,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/01-new.t",
-         "start" : 1797536667.59088,
-         "version" : "0.011.4"
+         "start" : 1797687155.97078,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536668.13515,
+         "finish" : 1797687156.85519,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/10-select.t",
-         "start" : 1797536668.10917,
-         "version" : "0.011.4"
+         "start" : 1797687156.81983,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536668.62529,
+         "finish" : 1797687157.72224,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/20-remove-column.t",
-         "start" : 1797536668.60494,
-         "version" : "0.011.4"
+         "start" : 1797687157.69494,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536669.134,
+         "finish" : 1797687158.5994,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/30-add-database.t",
-         "start" : 1797536669.09775,
-         "version" : "0.011.4"
+         "start" : 1797687158.55252,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536669.64878,
+         "finish" : 1797687159.49854,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/40-filters.t",
-         "start" : 1797536669.60804,
-         "version" : "0.011.4"
+         "start" : 1797687159.44061,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536670.17179,
+         "finish" : 1797687160.4182,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/50-logic-proofs.t",
-         "start" : 1797536670.12224,
-         "version" : "0.011.4"
+         "start" : 1797687160.34287,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536670.99497,
+         "finish" : 1797687161.66984,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/aggregate.t",
-         "start" : 1797536670.55068,
-         "version" : "0.011.4"
+         "start" : 1797687161.089,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536671.45514,
+         "finish" : 1797687162.4842,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/all-fuzz.t",
-         "start" : 1797536671.45483,
-         "version" : "0.011.4"
+         "start" : 1797687162.48394,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536671.78765,
+         "finish" : 1797687163.01293,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/base-criteria.t",
-         "start" : 1797536671.7271,
-         "version" : "0.011.4"
+         "start" : 1797687162.91992,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536672.24795,
+         "finish" : 1797687163.78574,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/catalog.t",
-         "start" : 1797536672.17714,
-         "version" : "0.011.4"
+         "start" : 1797687163.69374,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536672.81454,
+         "finish" : 1797687164.67266,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/cgi_security.t",
-         "start" : 1797536672.56231,
-         "version" : "0.011.4"
+         "start" : 1797687164.31897,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536673.40454,
+         "finish" : 1797687165.70399,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/cities.t",
-         "start" : 1797536673.34011,
-         "version" : "0.011.4"
+         "start" : 1797687165.59749,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536673.90828,
+         "finish" : 1797687166.57724,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/collision-prefix.t",
-         "start" : 1797536673.78523,
-         "version" : "0.011.4"
+         "start" : 1797687166.38036,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536674.75376,
+         "finish" : 1797687167.63952,
+         "name" : "Database-Join",
+         "perl" : "5.40.5",
+         "run" : "t/da059.t",
+         "start" : 1797687167.42941,
+         "version" : "0.012.0"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
+         "dir" : "/home/runner/work/Database-Join/Database-Join",
+         "finish" : 1797687169.00633,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/data-flow.t",
-         "start" : 1797536674.40078,
-         "version" : "0.011.4"
+         "start" : 1797687168.51745,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536675.41814,
+         "finish" : 1797687170.16464,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/distinct-mandatory.t",
-         "start" : 1797536675.33545,
-         "version" : "0.011.4"
+         "start" : 1797687170.04687,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536676.17455,
+         "finish" : 1797687171.41117,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/domain.t",
-         "start" : 1797536675.81635,
-         "version" : "0.011.4"
+         "start" : 1797687170.85187,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536677.12421,
+         "finish" : 1797687173.05786,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/edge_cases.t",
-         "start" : 1797536676.74029,
-         "version" : "0.011.4"
+         "start" : 1797687172.43778,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536677.64435,
+         "finish" : 1797687173.99429,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/eof.t",
-         "start" : 1797536677.64412,
-         "version" : "0.011.4"
+         "start" : 1797687173.99402,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536677.78341,
+         "finish" : 1797687174.2302,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/eol.t",
-         "start" : 1797536677.78318,
-         "version" : "0.011.4"
+         "start" : 1797687174.22997,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536678.5441,
+         "finish" : 1797687175.4463,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/function.t",
-         "start" : 1797536678.05243,
-         "version" : "0.011.4"
+         "start" : 1797687174.68104,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536679.82214,
+         "finish" : 1797687177.46142,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/integration.t",
-         "start" : 1797536679.30539,
-         "version" : "0.011.4"
+         "start" : 1797687176.75732,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536680.58976,
+         "finish" : 1797687178.76473,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/json.t",
-         "start" : 1797536680.45932,
-         "version" : "0.011.4"
+         "start" : 1797687178.59519,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536681.46546,
+         "finish" : 1797687179.68986,
+         "name" : "Database-Join",
+         "perl" : "5.40.5",
+         "run" : "t/list-ops.t",
+         "start" : 1797687179.64183,
+         "version" : "0.012.0"
+      },
+      {
+         "OS" : "linux",
+         "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
+         "dir" : "/home/runner/work/Database-Join/Database-Join",
+         "finish" : 1797687180.95812,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/logic.t",
-         "start" : 1797536681.05769,
-         "version" : "0.011.4"
+         "start" : 1797687180.35102,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536681.98788,
+         "finish" : 1797687181.88648,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/mariadb.t",
-         "start" : 1797536681.98761,
-         "version" : "0.011.4"
+         "start" : 1797687181.88619,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536682.17233,
+         "finish" : 1797687182.18254,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/mariadb_live.t",
-         "start" : 1797536682.17206,
-         "version" : "0.011.4"
+         "start" : 1797687182.18227,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536682.50237,
+         "finish" : 1797687182.65528,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/nested-dj-result.t",
-         "start" : 1797536682.3426,
-         "version" : "0.011.4"
+         "start" : 1797687182.45182,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536683.17381,
+         "finish" : 1797687183.7937,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/path.t",
-         "start" : 1797536682.87273,
-         "version" : "0.011.4"
+         "start" : 1797687183.30309,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536683.59694,
+         "finish" : 1797687184.58918,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/pod.t",
-         "start" : 1797536683.59669,
-         "version" : "0.011.4"
+         "start" : 1797687184.58892,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536684.1893,
+         "finish" : 1797687185.56801,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/pushdown.t",
-         "start" : 1797536683.85264,
-         "version" : "0.011.4"
+         "start" : 1797687185.02106,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536684.60597,
+         "finish" : 1797687186.296,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/redis.t",
-         "start" : 1797536684.60577,
-         "version" : "0.011.4"
+         "start" : 1797687186.29575,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536684.78217,
+         "finish" : 1797687186.59116,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/redis_live.t",
-         "start" : 1797536684.78195,
-         "version" : "0.011.4"
+         "start" : 1797687186.59089,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536684.94807,
+         "finish" : 1797687186.86264,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/remote.t",
-         "start" : 1797536684.9478,
-         "version" : "0.011.4"
+         "start" : 1797687186.8624,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536685.74589,
+         "finish" : 1797687187.94411,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/sqlite-backend.t",
-         "start" : 1797536685.12217,
-         "version" : "0.011.4"
+         "start" : 1797687187.14268,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536686.34492,
+         "finish" : 1797687189.00591,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/test1_2.t",
-         "start" : 1797536686.31473,
-         "version" : "0.011.4"
+         "start" : 1797687188.96544,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536686.93203,
+         "finish" : 1797687189.99626,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/transaction.t",
-         "start" : 1797536686.71913,
-         "version" : "0.011.4"
+         "start" : 1797687189.67257,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536687.52967,
+         "finish" : 1797687191.05031,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/transition.t",
-         "start" : 1797536687.35108,
-         "version" : "0.011.4"
+         "start" : 1797687190.7746,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536688.15987,
+         "finish" : 1797687192.13999,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/tsv.t",
-         "start" : 1797536688.01074,
-         "version" : "0.011.4"
+         "start" : 1797687191.92144,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536689.16169,
+         "finish" : 1797687193.76105,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/unit.t",
-         "start" : 1797536688.6698,
-         "version" : "0.011.4"
+         "start" : 1797687193.03791,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536689.76388,
+         "finish" : 1797687194.823,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/xlsx.t",
-         "start" : 1797536689.76358,
-         "version" : "0.011.4"
+         "start" : 1797687194.82271,
+         "version" : "0.012.0"
       },
       {
          "OS" : "linux",
          "abstract" : "Read-only combined view across two or more Database::Abstraction objects",
          "dir" : "/home/runner/work/Database-Join/Database-Join",
-         "finish" : 1797536690.22953,
+         "finish" : 1797687195.53848,
          "name" : "Database-Join",
          "perl" : "5.40.5",
          "run" : "t/xml-document.t",
-         "start" : 1797536690.02955,
-         "version" : "0.011.4"
+         "start" : 1797687195.24475,
+         "version" : "0.012.0"
       }
    ],
    "summary" : {
       "Total" : {
          "branch" : {
-            "covered" : 210,
+            "covered" : 218,
             "error" : 40,
-            "percentage" : 84,
-            "total" : 250,
+            "percentage" : 84.4961240310078,
+            "total" : 258,
             "uncoverable" : 0
          },
          "condition" : {
-            "covered" : 136,
-            "error" : 41,
-            "percentage" : 76.8361581920904,
-            "total" : 177,
+            "covered" : 140,
+            "error" : 43,
+            "percentage" : 76.5027322404372,
+            "total" : 183,
             "uncoverable" : 0
          },
          "statement" : {
-            "covered" : 676,
+            "covered" : 693,
             "error" : 17,
-            "percentage" : 97.5468975468975,
-            "total" : 693
+            "percentage" : 97.6056338028169,
+            "total" : 710
          },
          "subroutine" : {
-            "covered" : 105,
+            "covered" : 106,
             "error" : 2,
-            "percentage" : 98.1308411214953,
-            "total" : 107
+            "percentage" : 98.1481481481482,
+            "total" : 108
          },
          "total" : {
-            "covered" : 1127,
-            "error" : 100,
-            "percentage" : 91.8500407497962,
-            "total" : 1227,
+            "covered" : 1157,
+            "error" : 102,
+            "percentage" : 91.8983320095314,
+            "total" : 1259,
             "uncoverable" : 0
          }
       },
       "blib/lib/Database/Join.pm" : {
          "branch" : {
-            "covered" : 152,
+            "covered" : 160,
             "error" : 34,
-            "percentage" : 81.7204301075269,
-            "total" : 186,
+            "percentage" : 82.4742268041237,
+            "total" : 194,
             "uncoverable" : 0
          },
          "condition" : {
-            "covered" : 95,
-            "error" : 22,
-            "percentage" : 81.1965811965812,
-            "total" : 117,
+            "covered" : 99,
+            "error" : 24,
+            "percentage" : 80.4878048780488,
+            "total" : 123,
             "uncoverable" : 0
          },
          "statement" : {
-            "covered" : 460,
+            "covered" : 477,
             "error" : 11,
-            "percentage" : 97.6645435244161,
-            "total" : 471
+            "percentage" : 97.7459016393443,
+            "total" : 488
          },
          "subroutine" : {
-            "covered" : 72,
+            "covered" : 73,
             "percentage" : 100,
-            "total" : 72
+            "total" : 73
          },
          "total" : {
-            "covered" : 779,
-            "error" : 67,
-            "percentage" : 92.080378250591,
-            "total" : 846,
+            "covered" : 809,
+            "error" : 69,
+            "percentage" : 92.1412300683371,
+            "total" : 878,
             "uncoverable" : 0
          }
       },
