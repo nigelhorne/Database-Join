@@ -5671,6 +5671,68 @@ B<When:> C<query()> is called on a C<Database::Join> object.
 B<Fix:> Use C<selectall_arrayref>, C<selectall_array>, C<fetchrow_hashref>,
 or C<count> instead.
 
+=item C<error_col_conflict>
+
+B<When:> C<aggregate()> is given a column (in C<measures> or C<by>)
+that exists in more than one component database and has not been given a
+C<collision_prefix>.  The merged view can hold only one value for that name, so
+the answer would depend on which database happened to win.
+
+B<Fix:> Give the later database a C<collision_prefix> and ask for the prefixed
+name (for example C<'db2.score'>), or remove the column from one database with
+C<remove_columns>.
+
+=item C<error_invalid_callback>
+
+B<When:> The first argument to C<each_row> is not a code reference.
+
+B<Fix:> Pass a subroutine reference, for example C<< sub { my ($row) = @_; ... } >>.
+
+=item C<error_mandatory_filter_ref>
+
+B<When:> An element of the C<mandatory_filters> array passed to C<new> is not a
+hashref with C<col>, C<op> and C<val> keys.  The message gives the position of
+the bad element, counting from zero.
+
+B<Fix:> Write each predicate as C<< { col => 'status', op => 'eq', val => 'active' } >>.
+
+=item C<error_mandatory_filter_col>
+
+B<When:> The C<col> of a C<mandatory_filters> predicate is not a column of the
+merged view (it may be misspelled, or hidden with C<remove_columns>).
+
+B<Fix:> Use a name from C<< $join->columns() >>.  A predicate on an unknown
+column is refused rather than ignored, because ignoring it would remove the
+restriction.
+
+=item C<error_mandatory_filter_op>
+
+B<When:> The C<op> of a C<mandatory_filters> predicate is not one of C<eq>,
+C<ne>, C<lt>, C<lte>, C<gt>, C<gte>, C<like> or C<contains>.
+
+B<Fix:> Use one of the listed operators.
+
+=item C<warn_schema_type_mismatch> (carp)
+
+B<When:> C<new> or C<add_database> finds a column that two or more databases
+share, without a C<collision_prefix>, and their C<schema()> types differ (for
+example C<INTEGER> in one and C<TEXT> in another).  The join column and
+prefixed columns are not checked.
+
+B<Fix:> Give the later database a C<collision_prefix> so both values are kept,
+or make the types agree.  The warning is only advice; the join still works, but
+the later database's value silently replaces the earlier one.
+
+=item C<error_unknown_message>
+
+B<When:> The module asked for a message that does not exist, so it could not
+build the text of an error.  It shows that a message key was misspelled inside
+the module or in an C<i18n> dictionary.
+
+B<Fix:> If you supplied an C<i18n> object, make sure its C<translate> method
+returns text for every key listed in this section.  Otherwise this is a bug in
+C<Database::Join>; please report it.
+
 =item C<error_group_by_unsupported>
 
 B<When:> C<group_by()> is called on a C<Database::Join> object.

@@ -2802,6 +2802,68 @@ can be localised by supplying an `i18n` object to `new`.
     **Fix:** Use `selectall_arrayref`, `selectall_array`, `fetchrow_hashref`,
     or `count` instead.
 
+- `error_col_conflict`
+
+    **When:** `aggregate()` is given a column (in `measures` or `by`)
+    that exists in more than one component database and has not been given a
+    `collision_prefix`.  The merged view can hold only one value for that name, so
+    the answer would depend on which database happened to win.
+
+    **Fix:** Give the later database a `collision_prefix` and ask for the prefixed
+    name (for example `'db2.score'`), or remove the column from one database with
+    `remove_columns`.
+
+- `error_invalid_callback`
+
+    **When:** The first argument to `each_row` is not a code reference.
+
+    **Fix:** Pass a subroutine reference, for example `sub { my ($row) = @_; ... }`.
+
+- `error_mandatory_filter_ref`
+
+    **When:** An element of the `mandatory_filters` array passed to `new` is not a
+    hashref with `col`, `op` and `val` keys.  The message gives the position of
+    the bad element, counting from zero.
+
+    **Fix:** Write each predicate as `{ col => 'status', op => 'eq', val => 'active' }`.
+
+- `error_mandatory_filter_col`
+
+    **When:** The `col` of a `mandatory_filters` predicate is not a column of the
+    merged view (it may be misspelled, or hidden with `remove_columns`).
+
+    **Fix:** Use a name from `$join->columns()`.  A predicate on an unknown
+    column is refused rather than ignored, because ignoring it would remove the
+    restriction.
+
+- `error_mandatory_filter_op`
+
+    **When:** The `op` of a `mandatory_filters` predicate is not one of `eq`,
+    `ne`, `lt`, `lte`, `gt`, `gte`, `like` or `contains`.
+
+    **Fix:** Use one of the listed operators.
+
+- `warn_schema_type_mismatch` (carp)
+
+    **When:** `new` or `add_database` finds a column that two or more databases
+    share, without a `collision_prefix`, and their `schema()` types differ (for
+    example `INTEGER` in one and `TEXT` in another).  The join column and
+    prefixed columns are not checked.
+
+    **Fix:** Give the later database a `collision_prefix` so both values are kept,
+    or make the types agree.  The warning is only advice; the join still works, but
+    the later database's value silently replaces the earlier one.
+
+- `error_unknown_message`
+
+    **When:** The module asked for a message that does not exist, so it could not
+    build the text of an error.  It shows that a message key was misspelled inside
+    the module or in an `i18n` dictionary.
+
+    **Fix:** If you supplied an `i18n` object, make sure its `translate` method
+    returns text for every key listed in this section.  Otherwise this is a bug in
+    `Database::Join`; please report it.
+
 - `error_group_by_unsupported`
 
     **When:** `group_by()` is called on a `Database::Join` object.
