@@ -1,6 +1,12 @@
 Revision history for Database::Join
 
-0.012.0	2026-12-19
+0.012.0
+	[ Documentation ]
+	- Documented AmberDB tables and the host:path directory shorthand
+	  (Database::Abstraction 0.59), the IN/-in spellings, and two pitfalls:
+	  untyped values compare as text, and operator criteria need a table the
+	  database can query through DBI.
+
 	[ Tests ]
 	- t/da059.t: Database::Abstraction 0.59's AmberDB backend and its
 	  "host:path" directory shorthand, used through joins (skipped without
