@@ -6,6 +6,11 @@ Revision history for Database::Join
 	  (Database::Abstraction 0.59), the IN/-in spellings, and two pitfalls:
 	  untyped values compare as text, and operator criteria need a table the
 	  database can query through DBI.
+	- Documented every message in MESSAGES (seven were missing), the AUTOLOAD
+	  API SPECIFICATION, and, for Database::Join::Catalog, a description,
+	  example and messages for each method, COMMON PITFALLS, ENCODING, FORMAL
+	  SPECIFICATION and STATE DIAGRAM.
+	- error_unknown_message is marked in the code as possibly unreachable.
 
 	[ Tests ]
 	- t/da059.t: Database::Abstraction 0.59's AmberDB backend and its

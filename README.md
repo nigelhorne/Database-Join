@@ -2604,6 +2604,30 @@ returned list.  In scalar context, only the first row's value is returned.
 Calling a method whose name begins with `_` (a private method) via AUTOLOAD
 will `croak` with a clear error message rather than being silently ignored.
 
+#### Api Specification
+
+##### Input
+
+```perl
+The method name is a column name of the merged view (see columns()).
+
+Calling conventions for the arguments:
+  1. No arguments       -- every row
+  2. One plain scalar   -- shorthand for autoload_pk => $scalar
+                           (autoload_pk defaults to join_column)
+  3. Key-value pairs    -- criteria, as for selectall_arrayref
+
+sort_by, limit and offset are accepted as for selectall_arrayref.
+```
+
+##### Output
+
+```
+List context:    the list of that column's values, one per matching row.
+Scalar context:  the value from the first matching row, or undef.
+A method named DESTROY is never routed here.
+```
+
 #### Example
 
 ```perl
@@ -2856,13 +2880,14 @@ can be localised by supplying an `i18n` object to `new`.
 
 - `error_unknown_message`
 
-    **When:** The module asked for a message that does not exist, so it could not
-    build the text of an error.  It shows that a message key was misspelled inside
-    the module or in an `i18n` dictionary.
+    **When:** The module asked for a message key that does not exist in its own
+    list, so it could not build the text of an error.  Every message the module
+    raises uses a key that does exist, and no way to cause this is known, so you
+    should never see it.  An `i18n` object is asked before this list is, so
+    its own gaps never cause it.
 
-    **Fix:** If you supplied an `i18n` object, make sure its `translate` method
-    returns text for every key listed in this section.  Otherwise this is a bug in
-    `Database::Join`; please report it.
+    **Fix:** If you ever see this message, it is a bug in `Database::Join`; please
+    report it, together with the key it names.
 
 - `error_group_by_unsupported`
 

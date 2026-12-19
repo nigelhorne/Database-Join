@@ -3206,6 +3206,26 @@ returned list.  In scalar context, only the first row's value is returned.
 Calling a method whose name begins with C<_> (a private method) via AUTOLOAD
 will C<croak> with a clear error message rather than being silently ignored.
 
+=head3 API SPECIFICATION
+
+=head4 Input
+
+    The method name is a column name of the merged view (see columns()).
+
+    Calling conventions for the arguments:
+      1. No arguments       -- every row
+      2. One plain scalar   -- shorthand for autoload_pk => $scalar
+                               (autoload_pk defaults to join_column)
+      3. Key-value pairs    -- criteria, as for selectall_arrayref
+
+    sort_by, limit and offset are accepted as for selectall_arrayref.
+
+=head4 Output
+
+    List context:    the list of that column's values, one per matching row.
+    Scalar context:  the value from the first matching row, or undef.
+    A method named DESTROY is never routed here.
+
 =head3 EXAMPLE
 
     # Lookup a single customer's name (scalar context)
@@ -5508,6 +5528,11 @@ sub _msg :Protected {
 	}
 
 	my $fmt = $MESSAGES{$key}
+		# TODO: Needs a test to find out whether error_unknown_message can ever
+		# be reached.  Every caller passes a literal key that exists in
+		# %MESSAGES, so this fallback may be dead code, in which case it should
+		# be removed with its POD entry.  No way to reach it is known: a custom
+		# i18n translate() returns before this line, whatever it gives back.
 		// sprintf($MESSAGES{error_unknown_message}, $key);
 
 	return @args ? sprintf($fmt, @args) : $fmt;
@@ -5725,13 +5750,14 @@ the later database's value silently replaces the earlier one.
 
 =item C<error_unknown_message>
 
-B<When:> The module asked for a message that does not exist, so it could not
-build the text of an error.  It shows that a message key was misspelled inside
-the module or in an C<i18n> dictionary.
+B<When:> The module asked for a message key that does not exist in its own
+list, so it could not build the text of an error.  Every message the module
+raises uses a key that does exist, and no way to cause this is known, so you
+should never see it.  An C<i18n> object is asked before this list is, so
+its own gaps never cause it.
 
-B<Fix:> If you supplied an C<i18n> object, make sure its C<translate> method
-returns text for every key listed in this section.  Otherwise this is a bug in
-C<Database::Join>; please report it.
+B<Fix:> If you ever see this message, it is a bug in C<Database::Join>; please
+report it, together with the key it names.
 
 =item C<error_group_by_unsupported>
 
