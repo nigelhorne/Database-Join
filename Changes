@@ -1,6 +1,11 @@
 Revision history for Database::Join
 
 0.012.0	2026-12-19
+	[ Tests ]
+	- t/da059.t: Database::Abstraction 0.59's AmberDB backend and its
+	  "host:path" directory shorthand, used through joins (skipped without
+	  0.59, or AmberDB and DB_File).
+
 	[ Bug fixes ]
 	- IN and NOT IN criteria croaked "Unknown operator 'IN'" on the array
 	  backend, because Database::Abstraction spells them -in and -not_in.
