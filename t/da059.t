@@ -33,56 +33,60 @@ my $csv_dir = tempdir(CLEANUP => 1);
 write_csv($csv_dir, 'djamb_city', 'entry!population', 'London!9000', 'Paris!2000', 'Rome!2800');
 
 # ---------------------------------------------------------------- host:path
-subtest 'host:path shorthand' => sub {
-	# The shorthand is not recognised on Windows, where a drive letter or UNC
-	# path would be misread, and a directory name may not contain a colon there
-	plan(skip_all => 'host:path shorthand is not supported on Windows')
+# The shorthand is not recognised on Windows, where a drive letter or UNC path
+# would be misread, and a directory name may not contain a colon there.  The
+# skip is outside the subtest: plan(skip_all) inside one reports "No tests run".
+SKIP: {
+	skip('host:path shorthand is not supported on Windows', 1)
 		if $^O eq 'MSWin32' || $^O eq 'cygwin';
 
-	my @forms = ("localhost:$csv_dir", "127.0.0.1:$csv_dir");
-	if (defined(my $user = getpwuid($<))) {
-		push @forms, "$user\@localhost:$csv_dir";
-	}
-
-	my $plain = Database::djamb_city->new(directory => $csv_dir);
-	my $want  = $plain->selectall_arrayref(sort_by => 'entry');
-	is(scalar(@{$want}), 3, 'fixture has 3 rows');
-
-	for my $dir (@forms) {
-		my $city = Database::djamb_city->new(directory => $dir);
-		is_deeply($city->selectall_arrayref(sort_by => 'entry'), $want, "same rows via '$dir'");
-	}
-
-	# A joined view over a host:path table and a plain one
-	my $people_dir = tempdir(CLEANUP => 1);
-	write_csv($people_dir, 'djamb_people', 'entry!city', 'London!UK', 'Paris!FR', 'Oslo!NO');
-	my $people = Database::djamb_people->new(directory => $people_dir);
-	for my $dir (@forms) {
-		my $city = Database::djamb_city->new(directory => $dir);
-		for my $backend (qw(array sqlite)) {
-			my $j = Database::Join->new(databases => [$people, $city], join_column => 'entry',
-				backend => $backend);
-			my $rows = $j->selectall_arrayref(sort_by => 'entry');
-			is(keys_of($rows), 'London,Oslo,Paris', "left join via '$dir' ($backend)");
-			is((grep { $_->{entry} eq 'Oslo' } @{$rows})[0]{population}, undef, 'Oslo has no population');
-			is((grep { $_->{entry} eq 'Paris' } @{$rows})[0]{population}, 2000, 'Paris population merged');
+	subtest 'host:path shorthand' => sub {
+		my @forms = ("localhost:$csv_dir", "127.0.0.1:$csv_dir");
+		if (defined(my $user = getpwuid($<))) {
+			push @forms, "$user\@localhost:$csv_dir";
 		}
-		my $inner = Database::Join->new(databases => [$people, $city], join_column => 'entry',
-			join_type => 'inner');
-		is(keys_of($inner->selectall_arrayref(sort_by => 'entry')), 'London,Paris', "inner join via '$dir'");
-	}
 
-	# A directory that exists locally is never split
-	my $odd = tempdir(CLEANUP => 1);
-	my $colon = File::Spec->catdir($odd, 'a:b');
-	mkdir $colon or die $!;
-	write_csv($colon, 'djamb_city', 'entry!population', 'Oslo!700');
-	my $c = Database::djamb_city->new(directory => $colon);
-	is(keys_of($c->selectall_arrayref()), 'Oslo', 'local directory containing a colon is not split');
+		my $plain = Database::djamb_city->new(directory => $csv_dir);
+		my $want  = $plain->selectall_arrayref(sort_by => 'entry');
+		is(scalar(@{$want}), 3, 'fixture has 3 rows');
 
-	throws_ok { Database::djamb_city->new(directory => 'no_such_dir_x') } qr/not a directory/,
-		'a plain missing directory still croaks';
-};
+		for my $dir (@forms) {
+			my $city = Database::djamb_city->new(directory => $dir);
+			is_deeply($city->selectall_arrayref(sort_by => 'entry'), $want, "same rows via '$dir'");
+		}
+
+		# A joined view over a host:path table and a plain one
+		my $people_dir = tempdir(CLEANUP => 1);
+		write_csv($people_dir, 'djamb_people', 'entry!city', 'London!UK', 'Paris!FR', 'Oslo!NO');
+		my $people = Database::djamb_people->new(directory => $people_dir);
+		for my $dir (@forms) {
+			my $city = Database::djamb_city->new(directory => $dir);
+			for my $backend (qw(array sqlite)) {
+				my $j = Database::Join->new(databases => [$people, $city], join_column => 'entry',
+					backend => $backend);
+				my $rows = $j->selectall_arrayref(sort_by => 'entry');
+				is(keys_of($rows), 'London,Oslo,Paris', "left join via '$dir' ($backend)");
+				is((grep { $_->{entry} eq 'Oslo' } @{$rows})[0]{population}, undef, 'Oslo has no population');
+				is((grep { $_->{entry} eq 'Paris' } @{$rows})[0]{population}, 2000, 'Paris population merged');
+			}
+			my $inner = Database::Join->new(databases => [$people, $city], join_column => 'entry',
+				join_type => 'inner');
+			is(keys_of($inner->selectall_arrayref(sort_by => 'entry')), 'London,Paris', "inner join via '$dir'");
+		}
+
+		# A directory that exists locally is never split
+		my $odd = tempdir(CLEANUP => 1);
+		my $colon = File::Spec->catdir($odd, 'a:b');
+		mkdir $colon or die $!;
+		write_csv($colon, 'djamb_city', 'entry!population', 'Oslo!700');
+		my $c = Database::djamb_city->new(directory => $colon);
+		is(keys_of($c->selectall_arrayref()), 'Oslo', 'local directory containing a colon is not split');
+
+		throws_ok { Database::djamb_city->new(directory => 'no_such_dir_x') } qr/not a directory/,
+			'a plain missing directory still croaks';
+
+	};
+}
 
 # ------------------------------------------------------------------ AmberDB
 subtest 'AmberDB' => sub {
