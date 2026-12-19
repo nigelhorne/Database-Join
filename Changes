@@ -1,6 +1,6 @@
 Revision history for Database::Join
 
-0.012.0
+0.012.0	Sat Dec 19 11:23:02 AM EST 2026
 	[ Documentation ]
 	- Documented AmberDB tables and the host:path directory shorthand
 	  (Database::Abstraction 0.59), the IN/-in spellings, and two pitfalls:
