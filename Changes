@@ -1,6 +1,6 @@
 Revision history for Database::Join
 
-0.012.1
+0.012.1	Mon Dec 28 08:15:06 PM EST 2026
 	[ Tests ]
 	- t/zip.t: Database::Abstraction 0.60's zip archive support used through
 	  joins (name.csv.zip, name.db.zip, name.zip and filename => 'x.zip';
